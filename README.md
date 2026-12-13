@@ -167,3 +167,7 @@ ChipPicker([nil] + Category.allCases.map(Optional.some), selection: $category, s
 ## Previews
 
 Every component file has an Xcode Preview. Open `Package.swift` in Xcode and use the canvas to try the components without an app.
+
+## License
+
+DesignKit is available under the MIT license. See [LICENSE](LICENSE).
