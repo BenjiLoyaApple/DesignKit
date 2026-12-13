@@ -1,6 +1,6 @@
 # DesignKit
 
-Reusable SwiftUI components built on Liquid Glass for iOS 26 and macOS 26: buttons, cards and a chip picker. Each component follows the way SwiftUI's own controls work — button styles, `@ViewBuilder` content, bindings, `controlSize`, `tint` and `role` — so it reads like native code and adapts to the platform.
+Reusable SwiftUI components built on Liquid Glass for iOS 26 and macOS 26: buttons, cards, a chip picker, badges, loading placeholders, toasts and animated numbers. Each component follows the way SwiftUI's own controls work — button styles, `@ViewBuilder` content, bindings, `controlSize`, `tint` and `role` — so it reads like native code and adapts to the platform.
 
 ![DesignKit overview](Assets/overview.png)
 
@@ -21,7 +21,7 @@ https://github.com/BenjiLoyaApple/DesignKit
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/DesignKit", from: "0.1.0")
+    .package(url: "https://github.com/BenjiLoyaApple/DesignKit", from: "0.2.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["DesignKit"])
@@ -163,6 +163,89 @@ ChipPicker([nil] + Category.allCases.map(Optional.some), selection: $category, s
 | Size | `.controlSize(.small)` — 28 pt, default — 36 pt |
 | Edges | `.contentMargins(.horizontal, ..., for: .scrollContent)` |
 | Disabled | `.disabled(true)` |
+
+## Badges
+
+![Badges](Assets/badges.png)
+
+`Badge` is a small capsule label for a status, a category or a spec.
+
+```swift
+Badge("Confirmed")
+    .tint(.purple)                                  // tinted: colored text on a light tint
+
+Badge("620 hp", systemImage: "bolt.fill", style: .neutral)
+
+Badge("Luxury", systemImage: "star.fill", style: .neutral)
+    .foregroundStyle(.orange)
+    .font(.caption2.weight(.semibold))
+    .tracking(1.5)
+```
+
+| Option | How |
+| --- | --- |
+| Style | `.tinted` (default) — color from `.tint(...)`; `.neutral` — gray capsule, text from `.foregroundStyle(...)` |
+| Icon | `systemImage:` |
+| Size | `.controlSize(.small)`, default, `.controlSize(.large)` |
+| Font | its own per size; `.font(...)` on the badge or its container replaces it |
+
+## Loading placeholders
+
+![Skeleton](Assets/loading.png)
+
+`.skeleton(isRedacted:)` turns real content into gray placeholders with a light sweep while data loads. Show the screen with sample data and switch it off when the real data arrives:
+
+```swift
+Card("Revenue") {
+    Text(revenue.formatted(.currency(code: "USD")))
+}
+.skeleton(isRedacted: isLoading)
+```
+
+`.shimmer()` adds a moving highlight to placeholder shapes you draw yourself, such as a list row skeleton:
+
+```swift
+HStack {
+    Circle()
+        .frame(width: 44, height: 44)
+    RoundedRectangle(cornerRadius: 3)
+        .frame(width: 120, height: 13)
+}
+.foregroundStyle(.primary.opacity(0.05))
+.shimmer()
+```
+
+## Toast
+
+![Toast](Assets/toast.png)
+
+A short message at the bottom of the screen that hides itself. Add the host once at the root of the app, then present from anywhere on the main actor. On iOS toasts show above sheets and full-screen covers.
+
+```swift
+WindowGroup {
+    ContentView()
+        .toastHost()
+}
+
+Toast.shared.present("Booking saved", systemImage: "checkmark.circle.fill", tint: .green)
+
+Toast.shared.present("No connection", systemImage: "wifi.slash", tint: .red, isDismissible: true, duration: .seconds(3))
+```
+
+`isDismissible` lets people swipe the toast down; the default duration is 1.5 seconds.
+
+## Animated number
+
+`AnimatedNumberText` rolls a number to its new value with the system numeric text transition. It counts up when it first appears and waits until it scrolls into view if you ask it to.
+
+```swift
+AnimatedNumberText(value: balance, format: { $0.formatted(.currency(code: "USD")) })
+    .font(.largeTitle.bold())
+
+AnimatedNumberText(value: bookings, format: { "\($0)" }, waitsForScrollVisibility: true)
+```
+
+It doesn't animate while Reduce Motion is on or the view is redacted.
 
 ## Previews
 
