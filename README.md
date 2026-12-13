@@ -1,6 +1,6 @@
 # DesignKit
 
-Reusable SwiftUI components built on Liquid Glass for iOS 26 and macOS 26: buttons, cards, a chip picker, badges, loading placeholders, toasts and animated numbers. Each component follows the way SwiftUI's own controls work — button styles, `@ViewBuilder` content, bindings, `controlSize`, `tint` and `role` — so it reads like native code and adapts to the platform.
+Reusable SwiftUI components built on Liquid Glass for iOS 26 and macOS 26: buttons, cards, a chip picker, badges, loading placeholders, toasts, animated numbers, gold foil text and a save overlay. Each component follows the way SwiftUI's own controls work — button styles, `@ViewBuilder` content, bindings, `controlSize`, `tint` and `role` — so it reads like native code and adapts to the platform.
 
 ![DesignKit overview](Assets/overview.png)
 
@@ -21,7 +21,7 @@ https://github.com/BenjiLoyaApple/DesignKit
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/DesignKit", from: "0.2.0")
+    .package(url: "https://github.com/BenjiLoyaApple/DesignKit", from: "0.3.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["DesignKit"])
@@ -246,6 +246,42 @@ AnimatedNumberText(value: bookings, format: { "\($0)" }, waitsForScrollVisibilit
 ```
 
 It doesn't animate while Reduce Motion is on or the view is redacted.
+
+## Gold text
+
+![Gold text](Assets/gold.png)
+
+`GoldText` fills text with animated gold foil and a slow light sweep, drawn by a Metal shader. Set the font as usual:
+
+```swift
+GoldText("360 Luxury")
+    .font(.system(size: 54, weight: .bold, design: .serif))
+
+GoldText(car.brand)
+    .font(.custom("Didot", size: 33))
+```
+
+## Save overlay (iOS)
+
+`.rippleLoader(phase:)` covers the whole screen, sheets included, while a save runs: a spinning medallion while loading, then a check mark and a ripple wave across the screen on success. `RippleLoaderFlow.run` drives it around your async action — it hides the keyboard, shows loading, runs the action, and shows success only when the action returns `true`:
+
+```swift
+@State private var savePhase: RippleLoaderPhase?
+
+Form { ... }
+    .rippleLoader(phase: savePhase)
+
+Button("Save") {
+    Task {
+        let didSave = await RippleLoaderFlow.run(phase: $savePhase) {
+            await viewModel.save()
+        }
+        if didSave { dismiss() }
+    }
+}
+```
+
+`run` returns after the success animation has finished, so dismissing the screen right after it looks smooth.
 
 ## Previews
 
