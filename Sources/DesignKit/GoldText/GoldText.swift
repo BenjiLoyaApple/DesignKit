@@ -1,14 +1,24 @@
 import SwiftUI
 
+/// Text drawn in animated gold foil, for brand names and headlines.
+///
+/// Set the size and weight with `font`.
+///
+/// ```swift
+/// GoldText("360 Luxury")
+///     .font(.system(size: 54, weight: .bold, design: .serif))
+/// ```
 public struct GoldText: View {
     private let text: Text
 
     @State private var start = Date()
 
+    /// Creates gold text from a key in your string catalog.
     public init(_ titleKey: LocalizedStringKey) {
         self.text = Text(titleKey)
     }
 
+    /// Creates gold text shown as it is, without localization.
     @_disfavoredOverload
     public init<S: StringProtocol>(_ title: S) {
         self.text = Text(title)

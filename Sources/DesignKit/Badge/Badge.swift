@@ -1,10 +1,24 @@
 import SwiftUI
 
+/// How a ``Badge`` is filled.
 public enum BadgeStyle: Sendable {
+    /// Text and a light background in the tint color.
     case tinted
+    /// Primary text on a faint gray capsule with a thin outline.
     case neutral
 }
 
+/// A small capsule label for a status, a count or a tag.
+///
+/// The size follows `controlSize`, the color follows `tint`, and a `font` you set wins over the default.
+///
+/// ```swift
+/// Badge("Available", systemImage: "checkmark.circle.fill")
+///     .tint(.green)
+///
+/// Badge("Automatic", style: .neutral)
+///     .controlSize(.small)
+/// ```
 public struct Badge: View {
     private let title: Text
     private let systemImage: String?
@@ -13,12 +27,24 @@ public struct Badge: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.font) private var font
 
+    /// Creates a badge with a localized title.
+    ///
+    /// - Parameters:
+    ///   - titleKey: The title's key in your string catalog.
+    ///   - systemImage: The name of an SF Symbol shown before the title.
+    ///   - style: How the badge is filled.
     public init(_ titleKey: LocalizedStringKey, systemImage: String? = nil, style: BadgeStyle = .tinted) {
         self.title = Text(titleKey)
         self.systemImage = systemImage
         self.style = style
     }
 
+    /// Creates a badge with a title shown as it is, without localization.
+    ///
+    /// - Parameters:
+    ///   - title: The text to show, such as a name or a number.
+    ///   - systemImage: The name of an SF Symbol shown before the title.
+    ///   - style: How the badge is filled.
     @_disfavoredOverload
     public init<S: StringProtocol>(_ title: S, systemImage: String? = nil, style: BadgeStyle = .tinted) {
         self.title = Text(title)

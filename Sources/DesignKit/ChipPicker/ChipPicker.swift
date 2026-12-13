@@ -1,10 +1,23 @@
 import SwiftUI
 
+/// How a ``ChipPicker`` shows its chips.
 public enum ChipPickerStyle: Sendable {
+    /// Every chip is glass, and the selected one is filled.
     case glass
+    /// Only the selected chip has a filled capsule behind it.
     case plain
 }
 
+/// A row of chips that picks one option, and scrolls sideways when the options don't fit.
+///
+/// The selection indicator moves between chips with an animation, and the selected chip
+/// scrolls into view. The size follows `controlSize`.
+///
+/// ```swift
+/// ChipPicker(CarCategory.allCases, selection: $category) { category in
+///     Text(category.title)
+/// }
+/// ```
 public struct ChipPicker<Option: Hashable, Label: View>: View {
     private let options: [Option]
     @Binding private var selection: Option
@@ -18,6 +31,13 @@ public struct ChipPicker<Option: Hashable, Label: View>: View {
     @Namespace private var chips
 
     public init(
+        /// Creates a chip picker.
+        ///
+        /// - Parameters:
+        ///   - options: The options, in the order they're shown.
+        ///   - selection: The selected option.
+        ///   - style: How the chips are shown.
+        ///   - label: The content of the chip for an option.
         _ options: [Option],
         selection: Binding<Option>,
         style: ChipPickerStyle = .glass,

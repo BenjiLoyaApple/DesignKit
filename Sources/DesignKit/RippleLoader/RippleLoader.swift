@@ -3,8 +3,11 @@ import SwiftUI
 import UIKit
 
 // MARK: -  Phase
+/// The stage of the save overlay shown by ``SwiftUICore/View/rippleLoader(phase:)``.
 public enum RippleLoaderPhase: Sendable {
+    /// A spinning medallion while the save runs.
     case loading
+    /// A check mark and a ripple wave across the screen.
     case success
 }
 
@@ -342,6 +345,11 @@ private struct RippleLoaderPresenterModifier: ViewModifier {
 
 // MARK: -  View Modifier
 extension View {
+    /// Covers the whole screen, sheets included, with a save overlay while `phase` isn't `nil`.
+    ///
+    /// Available on iOS. Drive it with ``RippleLoaderFlow/run(phase:successHold:action:)``.
+    ///
+    /// - Parameter phase: The stage to show, or `nil` to hide the overlay.
     public func rippleLoader(phase: RippleLoaderPhase?) -> some View {
         modifier(RippleLoaderPresenterModifier(phase: phase, loaderSize: 72))
     }
@@ -349,7 +357,24 @@ extension View {
 
 // MARK: -  Flow
 @MainActor
+/// Runs an async action with the save overlay shown by ``SwiftUICore/View/rippleLoader(phase:)``.
 public enum RippleLoaderFlow {
+    /// Hides the keyboard, shows loading, runs the action, and shows success if it returns `true`.
+    ///
+    /// It returns after the success animation has finished, so you can dismiss the screen right away.
+    ///
+    /// ```swift
+    /// let didSave = await RippleLoaderFlow.run(phase: $savePhase) {
+    ///     await viewModel.save()
+    /// }
+    /// if didSave { dismiss() }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - phase: The binding passed to ``SwiftUICore/View/rippleLoader(phase:)``.
+    ///   - successHold: How long the success state stays before the overlay fades.
+    ///   - action: The work to run. Return `true` when it succeeded.
+    /// - Returns: The action's result.
     public static func run(
         phase: Binding<RippleLoaderPhase?>,
         successHold: Duration = .seconds(1.15),

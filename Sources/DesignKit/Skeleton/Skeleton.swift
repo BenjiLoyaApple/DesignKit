@@ -1,6 +1,14 @@
 import SwiftUI
 
 extension View {
+    /// Replaces the view's text and images with placeholder shapes and runs a light sweep across them while content loads.
+    ///
+    /// ```swift
+    /// CarRow(car: car ?? .placeholder)
+    ///     .skeleton(isRedacted: car == nil)
+    /// ```
+    ///
+    /// - Parameter isRedacted: Whether the view shows placeholders.
     public func skeleton(isRedacted: Bool) -> some View {
         self
             .modifier(SkeletonModifier(isRedacted: isRedacted))

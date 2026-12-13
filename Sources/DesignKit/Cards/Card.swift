@@ -1,5 +1,13 @@
 import SwiftUI
 
+/// A container that groups related content on a glass or outlined surface, with an optional header.
+///
+/// ```swift
+/// Card("Contacts") {
+///     Text(email)
+///     Text(phone)
+/// }
+/// ```
 public struct Card<Header: View, Content: View>: View {
     private let style: CardStyle
     private let cornerRadius: CGFloat
@@ -14,6 +22,15 @@ public struct Card<Header: View, Content: View>: View {
         cornerRadius: CGFloat = 16,
         padding: CGFloat = 16,
         spacing: CGFloat = 12,
+        /// Creates a card with a custom header, such as a title with a button.
+        ///
+        /// - Parameters:
+        ///   - style: The card's surface.
+        ///   - cornerRadius: The radius of the corners.
+        ///   - padding: The space around the content.
+        ///   - spacing: The space between the header and the content.
+        ///   - content: The card's content.
+        ///   - header: The views shown in one line at the top, in the headline font.
         @ViewBuilder content: () -> Content,
         @ViewBuilder header: () -> Header
     ) {
@@ -44,6 +61,14 @@ public struct Card<Header: View, Content: View>: View {
 }
 
 extension Card where Header == EmptyView {
+    /// Creates a card without a header.
+    ///
+    /// - Parameters:
+    ///   - style: The card's surface.
+    ///   - cornerRadius: The radius of the corners.
+    ///   - padding: The space around the content.
+    ///   - spacing: The space between the content's views.
+    ///   - content: The card's content.
     public init(
         _ style: CardStyle = .glass,
         cornerRadius: CGFloat = 16,
@@ -63,6 +88,15 @@ extension Card where Header == EmptyView {
 
 extension Card where Header == Text {
     public init(
+        /// Creates a card with a title.
+        ///
+        /// - Parameters:
+        ///   - title: The title's key in your string catalog.
+        ///   - style: The card's surface.
+        ///   - cornerRadius: The radius of the corners.
+        ///   - padding: The space around the content.
+        ///   - spacing: The space between the title and the content.
+        ///   - content: The card's content.
         _ title: LocalizedStringKey,
         style: CardStyle = .glass,
         cornerRadius: CGFloat = 16,

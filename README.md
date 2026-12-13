@@ -1,5 +1,7 @@
 # DesignKit
 
+[![Build](https://github.com/BenjiLoyaApple/DesignKit/actions/workflows/build.yml/badge.svg)](https://github.com/BenjiLoyaApple/DesignKit/actions/workflows/build.yml)
+
 Reusable SwiftUI components built on Liquid Glass for iOS 26 and macOS 26: buttons, cards, a chip picker, badges, loading placeholders, toasts, animated numbers, gold foil text and a save overlay. Each component follows the way SwiftUI's own controls work — button styles, `@ViewBuilder` content, bindings, `controlSize`, `tint` and `role` — so it reads like native code and adapts to the platform.
 
 ![DesignKit overview](Assets/overview.png)
@@ -21,7 +23,7 @@ https://github.com/BenjiLoyaApple/DesignKit
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/DesignKit", from: "0.3.0")
+    .package(url: "https://github.com/BenjiLoyaApple/DesignKit", from: "0.3.1")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["DesignKit"])
@@ -282,6 +284,8 @@ Button("Save") {
 ```
 
 `run` returns after the success animation has finished, so dismissing the screen right after it looks smooth.
+
+The save overlay is available on iOS only: it draws over sheets through its own window, which macOS apps don't need. On macOS, use `.buttonLoading(_:)` on the save button instead.
 
 ## Previews
 

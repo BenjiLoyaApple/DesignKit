@@ -1,9 +1,19 @@
 import SwiftUI
 
+/// A Liquid Glass button style for capsule and circle buttons.
+///
+/// Use it through ``SwiftUI/ButtonStyle/capsule`` and ``SwiftUI/ButtonStyle/circle``.
+/// The height follows `controlSize`, the destructive role turns the button red,
+/// and a disabled button fades. Pair it with ``SwiftUICore/View/buttonLoading(_:)``
+/// to show a spinner while an action runs.
 public struct ActionButtonStyle: ButtonStyle {
+    /// What fills the button.
     public enum Fill: Sendable {
+        /// Liquid Glass with primary text, or red text for the destructive role.
         case glass
+        /// Black in light mode and white in dark mode.
         case contrast
+        /// The tint color with white text, or red for the destructive role.
         case tint
     }
 
@@ -96,18 +106,29 @@ public struct ActionButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == ActionButtonStyle {
+    /// A Liquid Glass capsule button.
+    ///
+    /// ```swift
+    /// Button("Calendar", systemImage: "calendar") { }
+    ///     .buttonStyle(.capsule)
+    /// ```
     public static var capsule: ActionButtonStyle {
         ActionButtonStyle()
     }
 
+    /// A capsule button with the given fill.
     public static func capsule(_ fill: ActionButtonStyle.Fill) -> ActionButtonStyle {
         ActionButtonStyle(fill: fill)
     }
 
+    /// A Liquid Glass circle button that shows only the icon.
+    ///
+    /// Give the button a title anyway: VoiceOver reads it.
     public static var circle: ActionButtonStyle {
         ActionButtonStyle(isCircle: true)
     }
 
+    /// A circle button with the given fill.
     public static func circle(_ fill: ActionButtonStyle.Fill) -> ActionButtonStyle {
         ActionButtonStyle(fill: fill, isCircle: true)
     }
@@ -118,6 +139,13 @@ extension EnvironmentValues {
 }
 
 extension View {
+    /// Shows a spinner in place of the title of capsule and circle buttons, and disables them while it's `true`.
+    ///
+    /// ```swift
+    /// Button("Save") { Task { await save() } }
+    ///     .buttonStyle(.capsule(.contrast))
+    ///     .buttonLoading(isSaving)
+    /// ```
     public func buttonLoading(_ isLoading: Bool) -> some View {
         environment(\.isButtonLoading, isLoading)
             .disabled(isLoading)

@@ -1,14 +1,32 @@
 import SwiftUI
 
+/// Shows short messages at the bottom of the screen that hide by themselves.
+///
+/// Add ``SwiftUICore/View/toastHost()`` once to your root view, then present messages from anywhere:
+///
+/// ```swift
+/// Toast.shared.present("Saved", systemImage: "checkmark.circle.fill", tint: .green)
+/// ```
+///
+/// On iOS the messages show in their own window, so they stay above sheets and full-screen covers.
 @Observable
 @MainActor
 public final class Toast {
+    /// The shared toast presenter.
     public static let shared = Toast()
 
     fileprivate var items: [ToastItem] = []
 
     private init() {}
 
+    /// Shows a message. Messages shown together stack, the newest in front.
+    ///
+    /// - Parameters:
+    ///   - title: The message.
+    ///   - systemImage: The name of an SF Symbol shown before the message.
+    ///   - tint: The color of the symbol.
+    ///   - isDismissible: Whether a swipe down hides the message early.
+    ///   - duration: How long the message stays.
     public func present(
         _ title: String,
         systemImage: String? = nil,
@@ -29,6 +47,7 @@ public final class Toast {
 }
 
 extension View {
+    /// Shows messages presented through ``Toast/shared``. Apply it once, to your root view.
     public func toastHost() -> some View {
         modifier(ToastHost())
     }

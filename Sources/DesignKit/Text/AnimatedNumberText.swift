@@ -1,5 +1,12 @@
 import SwiftUI
 
+/// A number that rolls to its new value when it changes, and counts up when it appears.
+///
+/// It doesn't animate when Reduce Motion is on or while the view is redacted.
+///
+/// ```swift
+/// AnimatedNumberText(value: points) { $0.formatted() }
+/// ```
 public struct AnimatedNumberText: View {
     private let value: Int
     private let format: (Int) -> String
@@ -9,6 +16,15 @@ public struct AnimatedNumberText: View {
     private let waitsForScrollVisibility: Bool
 
     public init(
+        /// Creates an animated number.
+        ///
+        /// - Parameters:
+        ///   - value: The number to show.
+        ///   - format: Turns the number into text, such as money or a count with a unit.
+        ///   - appearanceOffset: How far below `value` the count starts when the view appears. Pass `0` to show `value` at once.
+        ///   - appearanceAnimation: The animation of the count when the view appears.
+        ///   - updateAnimation: The animation when `value` changes.
+        ///   - waitsForScrollVisibility: Whether the count waits until the view is scrolled into sight.
         value: Int,
         format: @escaping (Int) -> String,
         appearanceOffset: Int = 600,

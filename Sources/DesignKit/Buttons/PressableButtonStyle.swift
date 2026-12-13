@@ -1,6 +1,11 @@
 import SwiftUI
 
+/// A button style that leaves the label as it is and shrinks it slightly while pressed.
+///
+/// On macOS the label also grows a little on hover. Use it through ``SwiftUI/ButtonStyle/pressable``
+/// for cards and other custom content that acts as a button.
 public struct PressableButtonStyle: ButtonStyle {
+    /// Creates a pressable button style.
     public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
@@ -9,6 +14,14 @@ public struct PressableButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == PressableButtonStyle {
+    /// A style that shrinks the label slightly while pressed.
+    ///
+    /// ```swift
+    /// Button { open(car) } label: {
+    ///     CarCard(car: car)
+    /// }
+    /// .buttonStyle(.pressable)
+    /// ```
     public static var pressable: PressableButtonStyle {
         PressableButtonStyle()
     }

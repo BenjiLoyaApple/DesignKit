@@ -1,6 +1,11 @@
 import SwiftUI
 
 extension View {
+    /// Runs a soft light band across the view, to show that its content is loading.
+    ///
+    /// Apply it to placeholder shapes. Unlike ``SwiftUICore/View/skeleton(isRedacted:)``, it doesn't redact the content.
+    ///
+    /// - Parameter isActive: Whether the band moves.
     public func shimmer(_ isActive: Bool = true) -> some View {
         modifier(ShimmerEffect(isActive: isActive))
     }
